@@ -16,7 +16,7 @@ def main() -> None:
     ensure_directories()
     top = build_financial_top(top_n=args.top_n, year=args.year)
     enriched = enrich_with_onrc(top)
-    print(f"Saved {len(enriched)} companies to data/processed/companies_termene_top.csv")
+    print(f"Saved {len(enriched)} companies to data/processed/companies_top.csv")
 
 
 if __name__ == "__main__":

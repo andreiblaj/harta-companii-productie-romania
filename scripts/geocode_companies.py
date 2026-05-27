@@ -12,7 +12,7 @@ from production_ro.geocoding import geocode_companies
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Geocode company addresses incrementally.")
-    parser.add_argument("--input", type=Path, default=PROCESSED_DIR / "companies_termene_top.csv")
+    parser.add_argument("--input", type=Path, default=PROCESSED_DIR / "companies_top.csv")
     parser.add_argument("--output", type=Path, default=PROCESSED_DIR / "companies_clean.csv")
     parser.add_argument(
         "--mode",

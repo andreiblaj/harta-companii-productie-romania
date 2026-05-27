@@ -84,7 +84,7 @@ def build_financial_top(
 
 def enrich_with_onrc(
     companies: pd.DataFrame,
-    output_path: Path = PROCESSED_DIR / "companies_termene_top.csv",
+    output_path: Path = PROCESSED_DIR / "companies_top.csv",
 ) -> pd.DataFrame:
     url = resource_url(ONRC_PACKAGE_2026, "OD_FIRME", ".csv")
     raw_path = download_file(url, RAW_DIR / "od_firme_2026.csv")

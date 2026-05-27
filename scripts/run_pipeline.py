@@ -7,20 +7,18 @@ from production_ro.pipeline import run_full_pipeline
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run the complete Romanian industrial geospatial pipeline.")
-    parser.add_argument("--top-n", type=int, default=1000)
-    parser.add_argument("--skip-termene", action="store_true")
+    parser = argparse.ArgumentParser(description="Run the complete open-data Romanian industrial geospatial pipeline.")
+    parser.add_argument("--top-n", type=int, default=100)
+    parser.add_argument("--year", type=int, default=2024)
     parser.add_argument("--skip-geocoding", action="store_true")
     parser.add_argument("--skip-osm", action="store_true")
-    parser.add_argument("--stop-after-candidates", type=int, default=None)
     args = parser.parse_args()
 
     run_full_pipeline(
         top_n=args.top_n,
-        skip_termene=args.skip_termene,
+        year=args.year,
         skip_geocoding=args.skip_geocoding,
         skip_osm=args.skip_osm,
-        stop_after_candidates=args.stop_after_candidates,
     )
 
 

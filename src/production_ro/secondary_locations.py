@@ -110,7 +110,7 @@ def extract_secondary_locations(output_path: Path = PROCESSED_DIR / "anaf_second
 
 
 def filter_secondary_for_companies(
-    companies_csv: Path = PROCESSED_DIR / "companies_termene_top.csv",
+    companies_csv: Path = PROCESSED_DIR / "companies_top.csv",
     secondary_csv: Path = PROCESSED_DIR / "anaf_secondary_locations.csv",
     output_path: Path = PROCESSED_DIR / "companies_secondary_locations.csv",
 ) -> pd.DataFrame:
