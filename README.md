@@ -1,6 +1,27 @@
-# Romania Industrial Geospatial Analysis
+# Harta companiilor de producție din România
 
-Proiect reproductibil pentru analiza capacitatii de productie din Romania: top companii din industria prelucratoare, geocodare, infrastructura rutiera majora, proximitate fata de autostrazi/drumuri expres si harta interactiva.
+Proiect de analiză geospațială pentru companiile de producție din România, cu focus pe industria prelucrătoare CAEN Secțiunea C. Aplicația construiește o hartă interactivă a celor mai mari companii de producție, suprapusă peste infrastructura rutieră majoră, pentru a analiza distribuția industrială, proximitatea față de autostrăzi și drumuri expres, precum și concentrarea economică pe județe și regiuni.
+
+Harta include topul companiilor după cifra de afaceri, localizarea sediilor sau punctelor estimate de producție, dimensiuni proporționale cu volumul de business, filtre pe județ, industrie CAEN și cifră de afaceri, plus vizualizări complementare pentru clustere industriale și distribuția CAEN.
+
+## Funcționalități principale
+
+- hartă interactivă pentru companii de producție din România;
+- top companii după cifra de afaceri;
+- puncte dimensionate pe 5 niveluri de cifră de afaceri;
+- culori după industrie CAEN;
+- overlay județe colorate după cifra de afaceri totală;
+- infrastructură rutieră majoră din OpenStreetMap;
+- comutare între vizualizarea pe județe și vizualizarea pe clustere;
+- clustering și declustering în funcție de nivelul de zoom;
+- popup cu nume companie, CAEN, cifră de afaceri, angajați, adresă și calitate geocodare;
+- pie chart cu distribuția cifrei de afaceri pe industrii CAEN;
+- analiză de proximitate față de autostrăzi și drumuri majore;
+- export CSV și GeoJSON pentru datele curate.
+
+## Obiectiv
+
+Proiectul urmărește să evidențieze felul în care capacitatea de producție este distribuită teritorial în România și cum se raportează aceasta la rețeaua de transport de mare viteză. O temă centrală este contrastul dintre regiunile conectate la coridoarele de autostradă din vest, centru și sud și zonele mai slab conectate, în special Moldova.
 
 Surse principale:
 
