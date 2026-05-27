@@ -348,7 +348,7 @@ def generate_map(
       {''.join(f'<option value="{industry}">{industry}</option>' for industry in industries)}
     </select>
     <label for="turnover-filter">Cifră de afaceri minimă</label>
-    <input id="turnover-filter" type="range" min="{min_turnover}" max="{max_turnover}" value="{min_turnover}" step="1000000">
+    <input id="turnover-filter" type="range" min="0" max="100" value="0" step="1">
     <div class="legend"><span class="sample" style="background:#2563eb;"></span> precis <span class="sample" style="background:#2563eb; opacity:.35; border-style:dashed;"></span> aproximativ</div>
     <div class="size-legend">
       {size_legend}
@@ -378,6 +378,10 @@ def generate_map(
     const countiesGeo = {json.dumps(counties_json, ensure_ascii=False, allow_nan=False)};
     const colors = {json.dumps(colors, ensure_ascii=False, allow_nan=False)};
     const minTurnoverAll = {min_turnover};
+    const turnoverValues = companies
+      .map((item) => Number(item.turnover || 0))
+      .filter((value) => value > 0)
+      .sort((a, b) => a - b);
     const maxCountyTurnover = {max_county_turnover};
     const turnoverBreaks = {json.dumps(turnover_breaks)};
     const sizeRadii = {json.dumps(size_radii)};
@@ -459,6 +463,12 @@ def generate_map(
       if (amount >= 1000000) return `${{(amount / 1000000).toLocaleString('ro-RO', {{ maximumFractionDigits: 1 }})}} mil. RON`;
       return `${{formatNumber(amount)}} RON`;
     }}
+    function selectedMinTurnover() {{
+      if (!turnoverValues.length) return 0;
+      const percentile = Number(turnoverFilter.value || 0) / 100;
+      const index = Math.min(turnoverValues.length - 1, Math.floor(percentile * (turnoverValues.length - 1)));
+      return turnoverValues[index];
+    }}
     function roadClassLabel(value) {{
       if (value === 'motorway') return 'autostradă';
       if (value === 'trunk / express candidate') return 'drum expres / drum național major';
@@ -518,7 +528,7 @@ def generate_map(
     function renderCompanies() {{
       const county = countyFilter.value;
       const industry = industryFilter.value;
-      const minTurnover = Number(turnoverFilter.value || 0);
+      const minTurnover = selectedMinTurnover();
       const filtered = companies.filter((item) =>
         (!county || item.county === county) &&
         (!industry || item.industry === industry) &&
@@ -711,7 +721,7 @@ def generate_cluster_map(
       {''.join(f'<option value="{industry}">{industry}</option>' for industry in industries)}
     </select>
     <label for="turnover-filter">Cifră de afaceri minimă</label>
-    <input id="turnover-filter" type="range" min="{min_turnover}" max="{max_turnover}" value="{min_turnover}" step="1000000">
+    <input id="turnover-filter" type="range" min="0" max="100" value="0" step="1">
     <div class="legend">
       <div class="legend-row"><span class="cluster-sample">12</span><span>Cluster: număr companii, mărime după CA cumulată</span></div>
       <div class="legend-row"><span class="company-sample"></span><span>Companie individuală, mărime pe 5 niveluri CA</span></div>
@@ -725,6 +735,10 @@ def generate_cluster_map(
     const roads = {json.dumps(roads_json, ensure_ascii=False, allow_nan=False)};
     const colors = {json.dumps(colors, ensure_ascii=False, allow_nan=False)};
     const maxTurnoverAll = {max_turnover};
+    const turnoverValues = companies
+      .map((item) => Number(item.turnover || 0))
+      .filter((value) => value > 0)
+      .sort((a, b) => a - b);
     const totalTurnoverAll = {total_turnover};
     const turnoverBreaks = {json.dumps(turnover_breaks)};
     const sizeRadii = {json.dumps(size_radii)};
@@ -786,10 +800,16 @@ def generate_cluster_map(
       if (amount >= 1000000) return `${{(amount / 1000000).toLocaleString('ro-RO', {{ maximumFractionDigits: 1 }})}} mil. RON`;
       return `${{formatNumber(amount)}} RON`;
     }}
+    function selectedMinTurnover() {{
+      if (!turnoverValues.length) return 0;
+      const percentile = Number(turnoverFilter.value || 0) / 100;
+      const index = Math.min(turnoverValues.length - 1, Math.floor(percentile * (turnoverValues.length - 1)));
+      return turnoverValues[index];
+    }}
     function filteredCompanies() {{
       const county = countyFilter.value;
       const industry = industryFilter.value;
-      const minTurnover = Number(turnoverFilter.value || 0);
+      const minTurnover = selectedMinTurnover();
       return companies.filter((item) =>
         (!county || item.county === county) &&
         (!industry || item.industry === industry) &&
@@ -817,7 +837,7 @@ def generate_cluster_map(
         }}
       }});
       index.load(currentFeatures);
-      count.textContent = `${{filtered.length}} companii; nivel hartă ${{map.getZoom()}}`;
+      count.textContent = `${{filtered.length}} companii; CA minimă: ${{selectedMinTurnover().toLocaleString('ro-RO')}} RON; nivel hartă ${{map.getZoom()}}`;
       renderClusters();
     }}
     function renderClusters() {{
