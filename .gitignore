@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.ipynb_checkpoints/
+
+data/cache/
+/data/raw/*
+data/raw/*.jsonl
+data/interim/
+data/processed/*.csv
+data/processed/*.geojson
+outputs/maps/*.html
+outputs/reports/*.csv
